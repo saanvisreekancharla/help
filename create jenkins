@@ -1,0 +1,235 @@
+XML//
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+
+    <modelVersion>4.0.0</modelVersion>
+
+    <groupId>com.example</groupId>
+    <artifactId>simple-maven</artifactId>
+    <version>1.0-SNAPSHOT</version>
+
+    <dependencies>
+
+        <dependency>
+            <groupId>junit</groupId>
+            <artifactId>junit</artifactId>
+            <version>4.13.2</version>
+            <scope>test</scope>
+        </dependency>
+
+    </dependencies>
+
+</project>
+
+
+Command: 
+mvn clean test 
+Expected Output: 
+BUILD SUCCESS 
+STEP 6: Push Project to GitHub 
+Commands: 
+git init 
+git add . 
+git commit -m "Initial Maven project with JUnit test" 
+git branch -M main 
+git remote add origin <your-repository-url> 
+git push -u origin main 
+
+
+
+POM 2//
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0
+         http://maven.apache.org/xsd/maven-4.0.0.xsd">
+
+    <modelVersion>4.0.0</modelVersion>
+
+    <groupId>com.example</groupId>
+    <artifactId>DISPLAYRESULT_MAVEN</artifactId>
+    <version>1.0-SNAPSHOT</version>
+
+    <name>Student Result Application</name>
+
+    <properties>
+        <maven.compiler.source>17</maven.compiler.source>
+        <maven.compiler.target>17</maven.compiler.target>
+        <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+    </properties>
+
+    <dependencies>
+
+        <dependency>
+            <groupId>org.junit.jupiter</groupId>
+            <artifactId>junit-jupiter</artifactId>
+            <version>5.10.0</version>
+            <scope>test</scope>
+        </dependency>
+
+    </dependencies>
+
+    <build>
+        <plugins>
+
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-compiler-plugin</artifactId>
+                <version>3.11.0</version>
+            </plugin>
+
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-surefire-plugin</artifactId>
+                <version>3.1.2</version>
+            </plugin>
+
+        </plugins>
+    </build>
+
+</project>
+
+
+
+
+
+JAVA2//
+
+package com.example;
+
+public class StudentResult {
+
+    public int calculateTotal(int s1, int s2, int s3, int s4, int s5) {
+        return s1 + s2 + s3 + s4 + s5;
+    }
+
+    public double calculateAverage(int total) {
+        return total / 5.0;
+    }
+
+    public String calculateGrade(double average) {
+
+        if (average >= 90)
+            return "A+";
+        else if (average >= 75)
+            return "A";
+        else if (average >= 60)
+            return "B";
+        else if (average >= 50)
+            return "C";
+        else
+            return "Fail";
+    }
+
+}
+
+
+
+
+JAVATEST//
+package com.example;
+
+import org.junit.jupiter.api.Test;
+import static org.junit.jupiter.api.Assertions.*;
+
+class StudentResultTest {
+
+    StudentResult sr = new StudentResult();
+
+    @Test
+    void testCalculateTotal() {
+        int total = sr.calculateTotal(80, 85, 90, 75, 70);
+        assertEquals(400, total);
+    }
+
+    @Test
+    void testCalculateAverage() {
+        double avg = sr.calculateAverage(400);
+        assertEquals(80.0, avg);
+    }
+
+    @Test
+    void testCalculateGradeAPlus() {
+        assertEquals("A+", sr.calculateGrade(95));
+    }
+
+    @Test
+    void testCalculateGradeB() {
+        assertEquals("B", sr.calculateGrade(65));
+    }
+
+    @Test
+    void testCalculateGradeFail() {
+        assertEquals("Fail", sr.calculateGrade(40));
+    }
+
+}
+
+
+
+
+
+PIPELINE//
+STEP 7: Install Maven on Windows 
+1. Download apache-maven-3.9.12-bin.zip 
+2. Extract to: 
+C:\Program Files\Apache\apache-maven-3.9.12 
+3. Set System Variable: 
+MAVEN_HOME = C:\Program Files\Apache\apache-maven-3.9.12 
+4. Add to PATH: 
+   %MAVEN_HOME%\bin 
+5. Verify: 
+   mvn -version 
+ 
+ 
+STEP 8: Configure Maven in Jenkins 
+ 
+Path: 
+Manage Jenkins → Tools → Maven Installations 
+ 
+Configuration: 
+Name: M3 
+MAVEN_HOME: C:\Program Files\Apache\apache-maven-3.9.12 
+Install Automatically: UNCHECKED 
+ 
+ 
+STEP 9: Jenkins Pipeline Script (Declarative Pipeline) 
+ 
+pipeline { 
+    agent any 
+ 
+    tools { 
+        maven 'M3' 
+    } 
+ 
+    stages { 
+        stage('Checkout Git') { 
+            steps { 
+                git branch: 'main', 
+                    url: '<your-repository-url>' 
+            } 
+        } 
+ 
+        stage('Build and Test') { 
+            steps { 
+                bat 'mvn clean test' 
+            } 
+        } 
+    } 
+} 
+
+
+
+//palindrome
+import static org.junit.jupiter.api.Assertions.*;
+import org.junit.jupiter.api.Test;
+
+class PalindromeTest {
+
+    @Test
+    void testCheck() {
+        Palindrome palindrome = new Palindrome();
+        
+        assertTrue(palindrome.check("madam"), "madam should be a palindrome");
+        assertFalse(palindrome.check("java"), "java should not be a palindrome");
+    }
+}
